@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prestige Cuts — Premium Barbershop | Frisco, TX</title>
+  <meta name="description" content="Frisco's premier barbershop experience. Clean cuts, sharp fades, and grooming done right.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C8A96E;
+      --gold-light: #E8D5A8;
+      --dark: #0A0A0A;
+      --dark-2: #141414;
+      --dark-3: #1E1E1E;
+      --dark-4: #2A2A2A;
+      --white: #FAFAFA;
+      --gray: #888;
+      --gray-light: #BBB;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--dark);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(200,169,110,0.1);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .logo span { color: var(--white); font-weight: 400; }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--gray-light);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-book {
+      background: var(--gold);
+      color: var(--dark) !important;
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-weight: 700 !important;
+      transition: all 0.3s !important;
+    }
+
+    .nav-book:hover {
+      background: var(--gold-light) !important;
+      transform: translateY(-1px);
+    }
+
+    /* ── HERO ────────────────────────────────── */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.85) 60%, var(--dark) 100%),
+        url('images/001-african-american-man-getting-a-fresh-skin-fade-haircut-in-a.jpg') center/cover no-repeat;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 500px;
+      height: 500px;
+      border: 1px solid rgba(200,169,110,0.08);
+      border-radius: 50%;
+    }
+
+    .hero-tag {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--gray);
+      max-width: 500px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 16px 40px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.3s;
+    }
+
+    .hero-cta:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(200,169,110,0.3);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ── SECTION BASE ────────────────────────── */
+    section { padding: 100px 40px; }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.15;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--gray);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    /* ── SERVICES ─────────────────────────────── */
+    #services {
+      background: var(--dark-2);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 60px;
+      max-width: 1100px;
+    }
+
+    .service-card {
+      background: var(--dark-3);
+      border: 1px solid var(--dark-4);
+      border-radius: 12px;
+      padding: 36px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .service-card:hover {
+      border-color: rgba(200,169,110,0.3);
+      transform: translateY(-4px);
+    }
+
+    .service-card:hover::after { opacity: 1; }
+
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .service-desc {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .service-price {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .service-price span {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--gray);
+    }
+
+    .service-duration {
+      font-size: 12px;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+
+    /* ── ABOUT ────────────────────────────────── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .about-image {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: url('images/001-professional-portrait-of-a-confident-african-american-barber.jpg') center/cover no-repeat;
+      border-radius: 16px;
+      border: 1px solid var(--dark-4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(200,169,110,0.1) 0%, transparent 50%);
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--gray);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ── TESTIMONIALS ─────────────────────────── */
+    #testimonials {
+      background: var(--dark-2);
+      text-align: center;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 60px;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .testimonial {
+      background: var(--dark-3);
+      border: 1px solid var(--dark-4);
+      border-radius: 12px;
+      padding: 36px;
+      text-align: left;
+    }
+
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--gray-light);
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .testimonial-name {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .testimonial-since {
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    /* ── GALLERY ──────────────────────────────── */
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-top: 60px;
+    }
+
+    .gallery-item {
+      aspect-ratio: 1;
+      background: var(--dark-3);
+      background-size: cover;
+      background-position: center;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.05);
+      z-index: 2;
+    }
+
+    /* ── BOOKING CTA ─────────────────────────── */
+    .booking-cta {
+      text-align: center;
+      padding: 120px 40px;
+      background:
+        linear-gradient(180deg, var(--dark) 0%, rgba(10,10,10,0.7) 40%, rgba(10,10,10,0.7) 60%, var(--dark) 100%),
+        url('images/001-modern-luxury-barbershop-interior-dark-walls-with-gold-fixt.jpg') center/cover no-repeat;
+    }
+
+    .booking-cta .section-title {
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    .booking-cta .section-sub {
+      margin: 0 auto 40px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 18px 48px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.3s;
+    }
+
+    .cta-btn:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(200,169,110,0.3);
+    }
+
+    /* ── LOCATION ─────────────────────────────── */
+    #location {
+      background: var(--dark-2);
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-top: 60px;
+      max-width: 1100px;
+    }
+
+    .location-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .location-detail {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+    }
+
+    .location-detail .icon {
+      font-size: 20px;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .location-detail .text {
+      font-size: 15px;
+      color: var(--gray-light);
+      line-height: 1.6;
+    }
+
+    .location-detail .text strong {
+      color: var(--white);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .map-placeholder {
+      background: var(--dark-3);
+      border: 1px solid var(--dark-4);
+      border-radius: 12px;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--gray);
+    }
+
+    /* ── FOOTER ───────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 40px;
+      border-top: 1px solid var(--dark-4);
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+
+    .social-links a {
+      transition: transform 0.3s;
+    }
+
+    .social-links a:hover { transform: scale(1.2); }
+
+    /* ── MOBILE ───────────────────────────────── */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      section { padding: 60px 20px; }
+
+      #about {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 60px 20px;
+      }
+
+      .about-stats { gap: 24px; }
+      .stat-num { font-size: 28px; }
+
+      .location-grid { grid-template-columns: 1fr; }
+
+      .gallery-strip { grid-template-columns: repeat(2, 1fr); }
+
+      .hero h1 { font-size: 42px; }
+      .hero p { font-size: 16px; padding: 0 20px; }
+    }
+
+    /* ── ANIMATIONS ───────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Prestige <span>Cuts</span></div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="https://square.site/book/DEMO" target="_blank" class="nav-book">Book Now</a></li>
+    </ul>
+    <button class="mobile-menu-btn" onclick="document.querySelector('.nav-links').style.display = document.querySelector('.nav-links').style.display === 'flex' ? 'none' : 'flex'">☰</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">Frisco's Premier Barbershop</div>
+    <h1>Look Sharp.<br>Feel <em>Sharper.</em></h1>
+    <p>Where precision meets style. Premium cuts, clean fades, and grooming for the modern man — right here in Frisco, TX.</p>
+    <a href="https://square.site/book/DEMO" target="_blank" class="hero-cta">
+      Book Your Cut →
+    </a>
+    <div class="scroll-hint">↓ Scroll to explore</div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-tag">What We Offer</div>
+    <div class="section-title">Precision Cuts &<br>Premium Grooming</div>
+    <div class="section-sub">Every service includes a hot towel treatment, consultation, and styling. Walk in looking good — walk out looking great.</div>
+
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-name">The Classic Cut</div>
+        <div class="service-desc">Precision haircut tailored to your style. Includes shampoo, cut, and styling.</div>
+        <div class="service-price">$35 <span>/ session</span></div>
+        <div class="service-duration">45 minutes</div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-name">Skin Fade</div>
+        <div class="service-desc">Seamless taper from skin to length. The cleanest fade in Frisco — guaranteed.</div>
+        <div class="service-price">$40 <span>/ session</span></div>
+        <div class="service-duration">50 minutes</div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-name">Beard Sculpt</div>
+        <div class="service-desc">Shape, line, and detail your beard to perfection. Hot towel and oil finish included.</div>
+        <div class="service-price">$25 <span>/ session</span></div>
+        <div class="service-duration">30 minutes</div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-name">The Full Experience</div>
+        <div class="service-desc">Haircut + beard sculpt + hot towel + scalp massage. The VIP treatment.</div>
+        <div class="service-price">$60 <span>/ session</span></div>
+        <div class="service-duration">75 minutes</div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-name">Line Up / Edge Up</div>
+        <div class="service-desc">Quick cleanup between cuts. Sharp lines, clean edges, walk-in ready.</div>
+        <div class="service-price">$20 <span>/ session</span></div>
+        <div class="service-duration">20 minutes</div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-name">Kids Cut</div>
+        <div class="service-desc">Patient, fun, and clean. Same precision — just for the little kings.</div>
+        <div class="service-price">$25 <span>/ session</span></div>
+        <div class="service-duration">35 minutes</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-image"></div>
+    <div class="about-content fade-in">
+      <div class="section-tag">The Barber</div>
+      <div class="section-title">Marcus "Marc" Williams</div>
+      <div class="section-sub">
+        15 years behind the chair. Licensed master barber with a passion for precision and a reputation built one clean cut at a time.
+        <br><br>
+        From classic tapers to modern fades, Marcus brings old-school discipline and new-school style to every client. No shortcuts. No rushing. Just craft.
+        <br><br>
+        "Your cut is my signature. I don't do average."
+      </div>
+      <div class="about-stats">
+        <div>
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div>
+          <div class="stat-num">10K+</div>
+          <div class="stat-label">Cuts Done</div>
+        </div>
+        <div>
+          <div class="stat-num">4.9</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-tag">What They Say</div>
+    <div class="section-title">Trusted by Frisco's Finest</div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">"Been going to Marc for 3 years. Nobody else touches my head. The fade is always crispy and he actually listens to what you want."</div>
+        <div class="testimonial-name">DeAndre J.</div>
+        <div class="testimonial-since">Client since 2022</div>
+      </div>
+
+      <div class="testimonial fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">"I drive 30 minutes past other barbers just to sit in Marc's chair. The attention to detail is unmatched. My wife noticed the difference from day one."</div>
+        <div class="testimonial-name">Chris T.</div>
+        <div class="testimonial-since">Client since 2021</div>
+      </div>
+
+      <div class="testimonial fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">"Best barbershop in Frisco, period. Clean shop, good music, and Marc makes you feel like a million bucks every time. My sons won't go anywhere else."</div>
+        <div class="testimonial-name">Kevin M.</div>
+        <div class="testimonial-since">Client since 2020</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="section-tag" style="text-align:center">The Work</div>
+    <div class="section-title" style="text-align:center">Fresh Cuts, Every Time</div>
+    <div class="gallery-strip">
+      <div class="gallery-item" style="background-image:url('images/001-close-up-of-a-perfectly-executed-skin-fade-haircut-on-an-afr.jpg')"></div>
+      <div class="gallery-item" style="background-image:url('images/001-african-american-man-smiling-in-barber-chair-after-fresh-hai.jpg')"></div>
+      <div class="gallery-item" style="background-image:url('images/001-modern-luxury-barbershop-interior-dark-walls-with-gold-fixt.jpg')"></div>
+      <div class="gallery-item" style="background-image:url('images/001-african-american-barber-giving-a-young-boy-a-haircut-in-a-mo.jpg')"></div>
+    </div>
+  </section>
+
+  <!-- BOOKING CTA -->
+  <div class="booking-cta">
+    <div class="section-tag">Ready?</div>
+    <div class="section-title">Your Best Cut Is<br>One Tap Away</div>
+    <div class="section-sub">Book online in seconds. Pick your service, choose your time, and show up. We handle the rest.</div>
+    <a href="https://square.site/book/DEMO" target="_blank" class="cta-btn">
+      Book on Square →
+    </a>
+  </div>
+
+  <!-- LOCATION -->
+  <section id="location">
+    <div class="section-tag">Find Us</div>
+    <div class="section-title">Come Through</div>
+
+    <div class="location-grid">
+      <div class="location-info">
+        <h3>Prestige Cuts Barbershop</h3>
+
+        <div class="location-detail">
+          <div class="icon">📍</div>
+          <div class="text">
+            <strong>Address</strong>
+            1234 Main Street, Suite 100<br>
+            Frisco, TX 75034
+          </div>
+        </div>
+
+        <div class="location-detail">
+          <div class="icon">🕐</div>
+          <div class="text">
+            <strong>Hours</strong>
+            Mon – Fri: 9 AM – 7 PM<br>
+            Saturday: 8 AM – 5 PM<br>
+            Sunday: Closed
+          </div>
+        </div>
+
+        <div class="location-detail">
+          <div class="icon">📞</div>
+          <div class="text">
+            <strong>Contact</strong>
+            (469) 555-0123<br>
+            info@prestigecuts.com
+          </div>
+        </div>
+
+        <div class="location-detail">
+          <div class="icon">🅿️</div>
+          <div class="text">
+            <strong>Parking</strong>
+            Free parking available in front of the shop
+          </div>
+        </div>
+      </div>
+
+      <div class="map-placeholder">
+        📍 Google Maps embed goes here
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="social-links">
+      <a href="#" title="Instagram">📷</a>
+      <a href="#" title="Facebook">👤</a>
+      <a href="#" title="TikTok">🎵</a>
+    </div>
+    <p>© 2026 Prestige Cuts Barbershop · Frisco, TX · <a href="https://square.site/book/DEMO" target="_blank">Book Online</a></p>
+  </footer>
+
+  <!-- SCROLL ANIMATIONS -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
